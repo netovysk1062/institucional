@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell mx-auto">
-        <div className="site-footer__main" data-motion-reveal>
+        <div className="site-footer__main">
           <div className="site-footer__brand">
             <a className="brand-lockup" href="/">
               <img

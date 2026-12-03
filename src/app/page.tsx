@@ -122,7 +122,7 @@ function EcosystemSection() {
   return (
     <section className="ecosystem-section section-space" id="ecossistema" aria-labelledby="ecosystem-title">
       <div className="shell mx-auto">
-        <div className="section-heading section-heading--split" data-motion-reveal>
+        <div className="section-heading section-heading--split">
           <div>
             <p className="eyebrow"><span className="eyebrow__line" /> MARCAS, PRODUTOS E PLATAFORMAS</p>
             <h2 className="section-title" id="ecosystem-title">
@@ -135,7 +135,7 @@ function EcosystemSection() {
         </div>
 
         <div className="ecosystem-showcase">
-          <article className="ecosystem-showcase__item" data-motion-reveal>
+          <article className="ecosystem-showcase__item">
             <div className="ecosystem-showcase__art ecosystem-showcase__art--business" aria-hidden="true">
               <div className="showcase-art__cap"><span>FLUXOS / SISTEMAS</span><span>01</span></div>
               <svg viewBox="0 0 680 400" fill="none" aria-hidden="true">
@@ -161,7 +161,7 @@ function EcosystemSection() {
             </div>
           </article>
 
-          <article className="ecosystem-showcase__item" data-motion-reveal>
+          <article className="ecosystem-showcase__item">
             <div className="ecosystem-showcase__art ecosystem-showcase__art--trading" aria-hidden="true">
               <div className="showcase-art__cap"><span>LEITURA / EXECUÇÃO</span><span>02</span></div>
               <svg viewBox="0 0 680 400" fill="none" aria-hidden="true">
@@ -182,7 +182,7 @@ function EcosystemSection() {
             </div>
           </article>
 
-          <article className="ecosystem-showcase__item" data-motion-reveal>
+          <article className="ecosystem-showcase__item">
             <div className="ecosystem-showcase__art ecosystem-showcase__art--platform" aria-hidden="true">
               <div className="showcase-art__cap"><span>ACESSO / ECOSSISTEMA</span><span>03</span></div>
               <svg viewBox="0 0 680 400" fill="none" aria-hidden="true">
@@ -219,7 +219,7 @@ function EngineeringSection() {
     <section className="engineering-section section-space" id="engenharia" aria-labelledby="engineering-title">
       <div className="shell mx-auto">
         <div className="engineering-section__layout grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-          <div className="engineering-section__intro" data-motion-reveal>
+          <div className="engineering-section__intro">
             <p className="eyebrow"><span className="eyebrow__line" /> ENGENHARIA DE SOFTWARE</p>
             <h2 className="section-title" id="engineering-title">
               Competências comuns. <span>Aplicações distintas.</span>
@@ -235,7 +235,7 @@ function EngineeringSection() {
             </div>
           </div>
           <div className="capability-list">
-            <article className="capability" data-motion-reveal>
+            <article className="capability">
               <span className="capability__icon" aria-hidden="true">
                 <svg viewBox="0 0 28 28" fill="none">
                   <rect x="3.5" y="5" width="21" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
@@ -248,7 +248,7 @@ function EngineeringSection() {
               </div>
               <span className="capability__arrow" aria-hidden="true">↗</span>
             </article>
-            <article className="capability" data-motion-reveal>
+            <article className="capability">
               <span className="capability__icon" aria-hidden="true">
                 <svg viewBox="0 0 28 28" fill="none">
                   <circle cx="6" cy="14" r="2.5" stroke="currentColor" strokeWidth="1.5" />
@@ -263,7 +263,7 @@ function EngineeringSection() {
               </div>
               <span className="capability__arrow" aria-hidden="true">↗</span>
             </article>
-            <article className="capability" data-motion-reveal>
+            <article className="capability">
               <span className="capability__icon" aria-hidden="true">
                 <svg viewBox="0 0 28 28" fill="none">
                   <path d="M4 21V7l6 6 6-6v14M16 21V7h3.5a4.5 4.5 0 0 1 0 9H16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -275,7 +275,7 @@ function EngineeringSection() {
               </div>
               <span className="capability__arrow" aria-hidden="true">↗</span>
             </article>
-            <article className="capability" data-motion-reveal>
+            <article className="capability">
               <span className="capability__icon" aria-hidden="true">
                 <svg viewBox="0 0 28 28" fill="none">
                   <rect x="4" y="4" width="8" height="8" rx="2" stroke="currentColor" strokeWidth="1.5" />
@@ -303,7 +303,7 @@ function ContactSection() {
       <div className="shell mx-auto">
         <div className="contact-panel">
           <div className="contact-panel__glow" aria-hidden="true" />
-          <div className="contact-panel__content" data-motion-reveal>
+          <div className="contact-panel__content">
             <p className="eyebrow"><span className="eyebrow__line" /> PRÓXIMA CONVERSA</p>
             <h2 className="section-title" id="contact-title">
               Tem um projeto <span>em mente?</span>
@@ -312,7 +312,7 @@ function ContactSection() {
               Fale com a equipe sobre uma necessidade empresarial ou escolha o canal adequado na página de contato.
             </p>
           </div>
-          <div className="contact-panel__actions" data-motion-reveal>
+          <div className="contact-panel__actions">
             <a className="button button--primary" href={siteLinks.neuroLicence} target="_blank" rel="noopener noreferrer">
               Conhecer a NeuroLicence <span aria-hidden="true">↗</span>
             </a>

@@ -154,7 +154,7 @@ html[data-motion="reduce"] .company-section__visual { display: none; }
 
 @media (min-width: 960px) {
   .company-section .section-intro { position: sticky; top: clamp(110px, 14vh, 175px); align-self: start; }
-  .company-section .principle { min-height: clamp(215px, 34vh, 310px); align-content: center; }
+  .company-section .principle { min-height: clamp(190px, 27vh, 250px); align-content: center; }
 }
 
 @media (max-width: 959px) {

@@ -104,16 +104,80 @@ export function MotionScene({ children }: { children: ReactNode }) {
           }
         }
 
-        gsap.utils.toArray<HTMLElement>(".ecosystem-showcase__item", root).forEach((item) => {
+        const ecosystemHeading = root.querySelector<HTMLElement>(".ecosystem-section .section-heading");
+        if (ecosystemHeading) {
+          const headingCopy = ecosystemHeading.firstElementChild;
+          const headingAside = ecosystemHeading.querySelector(".section-heading__aside");
+          const headingMotion = gsap.timeline({ scrollTrigger: {
+            trigger: ecosystemHeading,
+            start: "top 90%",
+            end: "top 42%",
+            scrub: 0.55,
+            invalidateOnRefresh: true,
+          } });
+          if (headingCopy) headingMotion.fromTo(headingCopy,
+            { autoAlpha: 0, x: -58, y: 28 },
+            { autoAlpha: 1, x: 0, y: 0, ease: "none" }, 0,
+          );
+          if (headingAside) headingMotion.fromTo(headingAside,
+            { autoAlpha: 0, x: 58, y: 28 },
+            { autoAlpha: 1, x: 0, y: 0, ease: "none" }, 0.16,
+          );
+        }
+
+        gsap.utils.toArray<HTMLElement>(".ecosystem-showcase__item", root).forEach((item, index) => {
           const art = item.querySelector<HTMLElement>(".ecosystem-showcase__art");
-          if (!art) return;
-          gsap.fromTo(art,
-            { clipPath: "inset(0 0 100% 0)", scale: 1.12 },
-            { clipPath: "inset(0 0 0% 0)", scale: 1, ease: "none", scrollTrigger: {
-              trigger: item, start: "top 85%", end: "center 56%", scrub: 0.6,
+          const copy = item.querySelector<HTMLElement>(".ecosystem-showcase__copy");
+          if (!art || !copy) return;
+          gsap.timeline({ scrollTrigger: {
+            trigger: item,
+            start: "top 88%",
+            end: "top 38%",
+            scrub: 0.55,
+            invalidateOnRefresh: true,
+          } })
+            .fromTo(art,
+              { autoAlpha: 0, x: () => window.innerWidth >= 960 ? (index % 2 ? 78 : -78) : 0,
+                y: () => window.innerWidth < 960 ? 58 : 0, clipPath: "inset(0 0 72% 0)" },
+              { autoAlpha: 1, x: 0, y: 0, clipPath: "inset(0 0 0% 0)", ease: "none" }, 0)
+            .fromTo(copy,
+              { autoAlpha: 0, x: () => window.innerWidth >= 960 ? (index % 2 ? -68 : 68) : 0,
+                y: () => window.innerWidth < 960 ? 52 : 24 },
+              { autoAlpha: 1, x: 0, y: 0, ease: "none" }, 0.18);
+        });
+
+        const engineeringIntro = root.querySelector<HTMLElement>(".engineering-section__intro");
+        if (engineeringIntro) gsap.fromTo(engineeringIntro,
+          { autoAlpha: 0, x: () => window.innerWidth >= 960 ? -72 : 0, y: 38 },
+          { autoAlpha: 1, x: 0, y: 0, ease: "none", scrollTrigger: {
+            trigger: engineeringIntro, start: "top 88%", end: "top 42%", scrub: 0.55,
+            invalidateOnRefresh: true,
+          } },
+        );
+
+        gsap.utils.toArray<HTMLElement>(".engineering-section .capability", root).forEach((row) => {
+          gsap.fromTo(row,
+            { autoAlpha: 0, x: () => window.innerWidth >= 960 ? 82 : 0, y: 35 },
+            { autoAlpha: 1, x: 0, y: 0, ease: "none", scrollTrigger: {
+              trigger: row, start: "top 88%", end: "top 55%", scrub: 0.5,
+              invalidateOnRefresh: true,
             } },
           );
         });
+
+        const contactPanel = root.querySelector<HTMLElement>(".contact-panel");
+        const contactCopy = contactPanel?.querySelector<HTMLElement>(".contact-panel__content");
+        const contactActions = contactPanel?.querySelector<HTMLElement>(".contact-panel__actions");
+        if (contactPanel && contactCopy && contactActions) {
+          gsap.timeline({ scrollTrigger: {
+            trigger: contactPanel, start: "top 90%", end: "top 32%", scrub: 0.55,
+            invalidateOnRefresh: true,
+          } })
+            .fromTo(contactCopy, { autoAlpha: 0, x: -72, y: 35 },
+              { autoAlpha: 1, x: 0, y: 0, ease: "none" }, 0)
+            .fromTo(contactActions, { autoAlpha: 0, x: 72, y: 35 },
+              { autoAlpha: 1, x: 0, y: 0, ease: "none" }, 0.15);
+        }
       } else if (root.querySelector(".page-intro")) {
         intro
           .fromTo(".page-intro [data-motion-kicker]", { autoAlpha: 0, y: 25 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 0.2)
@@ -137,6 +201,15 @@ export function MotionScene({ children }: { children: ReactNode }) {
           } },
         );
       });
+
+      const footerMain = root.querySelector<HTMLElement>(".site-footer__main");
+      if (footerMain) gsap.fromTo(footerMain,
+        { autoAlpha: 0, y: 64, scale: 0.98 },
+        { autoAlpha: 1, y: 0, scale: 1, ease: "none", scrollTrigger: {
+          trigger: footerMain, start: "top 88%", end: "top 52%", scrub: 0.55,
+          invalidateOnRefresh: true,
+        } },
+      );
 
       let leaving = false;
       const onInternalLink = (event: MouseEvent) => {
