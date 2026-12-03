@@ -1,19 +1,30 @@
 {
-  "name": "traders-automatizados-institucional",
+  "name": "traders-automatizados-institucional-react",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
-    "dev": "astro dev --host 0.0.0.0",
-    "build": "astro build",
-    "preview": "astro preview --host 0.0.0.0",
-    "check": "astro check"
+    "dev": "next dev --hostname 0.0.0.0 --port 5177",
+    "build": "node scripts/build-static.mjs",
+    "preview": "serve dist --listen 5178",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.4",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "serve": "^14.2.5"
   }
 }

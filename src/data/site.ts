@@ -38,3 +38,5 @@ export const siteLinks = {
   institutionalEmail: "contato@tradersautomatizados.com.br",
   instagram: "https://www.instagram.com/tradersautomatizados/",
 } as const;
+
+export type SitePage = (typeof sitePages)[number];
