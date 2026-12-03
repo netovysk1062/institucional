@@ -633,7 +633,7 @@ svg {
   top: calc(100% + 8px);
   right: 0;
   display: grid;
-  min-width: 152px;
+  min-width: 200px;
   gap: 3px;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
@@ -644,6 +644,12 @@ svg {
 
 .theme-options[hidden] {
   display: none;
+}
+
+.theme-options__divider {
+  height: 1px;
+  margin: 4px 5px;
+  background: var(--line-strong);
 }
 
 .theme-option {
@@ -2171,13 +2177,19 @@ svg {
     right: var(--gutter);
     left: var(--gutter);
     display: none;
-    max-height: min(70vh, 500px);
+    max-height: calc(100vh - 92px);
+    max-height: calc(100dvh - 92px);
     overflow-y: auto;
+    scrollbar-width: none;
     border: 1px solid var(--line-strong);
     border-radius: 8px;
     padding: 10px;
     background: var(--mobile-menu-background);
     box-shadow: var(--mobile-menu-shadow);
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .site-nav.is-open {
@@ -2228,7 +2240,7 @@ svg {
   }
 
   .site-nav__link {
-    min-height: 48px;
+    min-height: 44px;
     border-radius: 5px;
     padding-inline: 14px;
     font-size: 14px;

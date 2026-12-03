@@ -948,6 +948,10 @@
     min-height: 70px;
   }
 
+  .site-nav__list {
+    gap: 2px;
+  }
+
   .hero-section {
     min-height: auto;
   }
@@ -1074,9 +1078,9 @@
 
 @media (max-width: 700px) {
   .hero-section__inner {
-    gap: 38px;
-    padding-top: 48px;
-    padding-bottom: 72px;
+    gap: 24px;
+    padding-top: 36px;
+    padding-bottom: 52px;
   }
 
   .hero-copy__eyebrow {
@@ -1087,13 +1091,13 @@
 
   .hero-copy__title {
     max-width: 10ch;
-    margin-top: 23px;
+    margin-top: 18px;
     font-size: clamp(3.4rem, 12.2vw, 5.1rem);
     line-height: 0.98;
   }
 
   .hero-copy__summary {
-    margin-top: 19px;
+    margin-top: 16px;
     font-size: 14px;
   }
 
@@ -1101,7 +1105,7 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
-    margin-top: 22px;
+    margin-top: 18px;
   }
 
   .hero-copy__actions .button {
@@ -1109,9 +1113,7 @@
   }
 
   .hero-copy__note {
-    max-width: 34ch;
-    margin-top: 23px;
-    font-size: 9px;
+    display: none;
   }
 
   .hero-art {

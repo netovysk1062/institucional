@@ -1,12 +1,13 @@
 # Onde estão as animações
 
-Abra o preview em http://localhost:5178/ ou rode `npm run dev` e acesse http://localhost:5177/. Para ver a entrada novamente, recarregue a página. Para ver a transição de rota, use os links internos do cabeçalho. O botão redondo de reprodução no cabeçalho ativa as animações quando o navegador está configurado para movimento reduzido; a escolha fica salva neste navegador. O botão também permite voltar ao movimento reduzido.
+Abra o preview em http://localhost:5178/ ou rode `npm run dev` e acesse http://localhost:5177/. Para ver a entrada novamente, recarregue a página. Para ver a transição de rota, use os links internos do cabeçalho. O botão redondo no cabeçalho inicia ou pausa a rolagem automática lenta; rolar manualmente também a pausa. A preferência de animações fica nas opções visuais do seletor de tema.
 
 | Local | Gatilho | Movimento | Implementação |
 |---|---|---|---|
 | Todas as páginas | Carregamento e link interno | Cortina azul em escala vertical, com entrada e saída de página | `src/motion/MotionScene.tsx`, `.page-wipe` em `src/styles/react-enhancements.css` |
+| Todas as páginas | Clique no botão redondo do cabeçalho | Rolagem automática lenta, com pausa por novo clique ou interação manual e parada ao fim da página | `src/components/Header.tsx` |
 | Home | Carregamento | Eyebrow, linhas do título, resumo, ações e diagrama entram em sequência | `src/motion/MotionScene.tsx` |
-| Home | Rolagem no hero | Diagrama se desloca verticalmente em velocidade diferente do texto | `src/motion/MotionScene.tsx` |
+| Home | Rolagem no hero | No desktop, texto e diagrama se deslocam em ritmos diferentes; no mobile, resumo e ações permanecem visíveis e o diagrama tem um movimento discreto | `src/motion/MotionScene.tsx` |
 | Home, após o hero | Rolagem pela cena escura | A seção fica fixada; MERCADOS, EMPRESAS e PLATAFORMAS trocam de lugar com escala e rotação do núcleo visual. A barra inferior acompanha o progresso | `src/app/page.tsx`, `src/motion/MotionScene.tsx`, `src/styles/react-enhancements.css` |
 | Home, A Empresa | Rolagem pelos três princípios | Título fixo no desktop, números 01–03 e barra de progresso sincronizados com a rolagem; cada frente desliza lateralmente no desktop e verticalmente no mobile ao chegar à área visível. Com movimento reduzido, as frentes ficam visíveis e o indicador animado é ocultado | `src/app/page.tsx`, `src/motion/MotionScene.tsx`, `src/styles/react-enhancements.css` |
 | Home, ecossistema | Rolagem nos dois sentidos | Título e descrição chegam de lados opostos; cada arte aparece com máscara vertical e deslocamento, enquanto seu texto chega do outro lado. Tudo recua ao subir | `src/motion/MotionScene.tsx` |

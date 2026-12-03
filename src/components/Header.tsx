@@ -119,7 +119,7 @@ function ThemeControl() {
         type="button"
         aria-controls="theme-options"
         aria-expanded={expanded}
-        aria-label={"Tema atual: " + themeLabels[preference] + ". Abrir opções de tema"}
+        aria-label={"Tema atual: " + themeLabels[preference] + ". Abrir opções de tema e movimento"}
         data-preference={preference}
         data-effective-theme={effectiveTheme}
         ref={triggerRef}
@@ -138,7 +138,7 @@ function ThemeControl() {
         className="theme-options"
         id="theme-options"
         role="group"
-        aria-label="Opções de tema"
+        aria-label="Preferências visuais"
         hidden={!expanded}
       >
         {(["auto", "light", "dark"] as const).map((theme) => (
@@ -154,6 +154,8 @@ function ThemeControl() {
             <span>{themeLabels[theme]}</span>
           </button>
         ))}
+        <span className="theme-options__divider" aria-hidden="true" />
+        <MotionPreferenceOption />
       </div>
     </div>
   );
@@ -183,21 +185,106 @@ function ThemeIcon({ preference }: { preference: ThemePreference }) {
   );
 }
 
-function MotionControl() {
+function MotionPreferenceOption() {
   const enabled = useMotionPreference();
-
-  const label = enabled ? "Reduzir animações" : "Ativar animações";
   return (
     <button
-      className="motion-control"
+      className="theme-option"
       type="button"
-      aria-label={label}
       aria-pressed={enabled}
-      title={label}
       onClick={() => setMotionPreference(!enabled)}
     >
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         {enabled ? <path d="M8 5v14m8-14v14" /> : <path d="m8 5 11 7-11 7V5Z" />}
+      </svg>
+      <span>{enabled ? "Animações ativadas" : "Movimento reduzido"}</span>
+    </button>
+  );
+}
+
+const autoScrollPixelsPerSecond = 55;
+const manualScrollKeys = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+
+function AutoScrollControl({ onStart }: { onStart: () => void }) {
+  const [running, setRunning] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    setRunning(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!running) return;
+
+    let frame = 0;
+    let previousTime = 0;
+    let targetPosition = window.scrollY;
+    const stop = () => setRunning(false);
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && buttonRef.current?.contains(event.target)) return;
+      stop();
+    };
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.target instanceof Node && buttonRef.current?.contains(event.target)) return;
+      stop();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { stop(); return; }
+      if (event.key === " " && event.target instanceof Node && buttonRef.current?.contains(event.target)) return;
+      if (manualScrollKeys.has(event.key)) stop();
+    };
+    const onVisibilityChange = () => { if (document.hidden) stop(); };
+    const advance = (time: number) => {
+      const limit = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (previousTime) {
+        const elapsed = Math.max(0, time - previousTime);
+        targetPosition = Math.min(limit, Math.max(targetPosition, window.scrollY) + elapsed * autoScrollPixelsPerSecond / 1000);
+        const next = targetPosition;
+        window.scrollTo({ top: next, behavior: "instant" });
+        if (limit - next <= 1) { stop(); return; }
+      }
+      previousTime = time;
+      frame = window.requestAnimationFrame(advance);
+    };
+
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    frame = window.requestAnimationFrame(advance);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [running]);
+
+  const label = running ? "Pausar rolagem automática" : "Iniciar rolagem automática lenta";
+  return (
+    <button
+      className="auto-scroll-control"
+      type="button"
+      aria-label={label}
+      aria-pressed={running}
+      title={label}
+      ref={buttonRef}
+      onClick={() => {
+        if (!running) {
+          onStart();
+          const limit = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          if (limit - window.scrollY <= 1) window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        setRunning((current) => !current);
+      }}
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        {running ? <path d="M8 5v14m8-14v14" /> : <path d="m8 5 11 7-11 7V5Z" />}
       </svg>
     </button>
   );
@@ -276,7 +363,7 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <MotionControl />
+          <AutoScrollControl onStart={() => setMenuOpen(false)} />
           <a
             className="button button--header"
             href={siteLinks.neuroLicence}
