@@ -646,12 +646,6 @@ svg {
   display: none;
 }
 
-.theme-options__divider {
-  height: 1px;
-  margin: 4px 5px;
-  background: var(--line-strong);
-}
-
 .theme-option {
   display: flex;
   min-height: 36px;

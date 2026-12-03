@@ -29,16 +29,13 @@ export function MotionScene({ children }: { children: ReactNode }) {
 
       const home = root.querySelector("[data-home-motion]");
       if (home) {
-        const compactHero = window.matchMedia("(max-width: 700px)").matches;
         intro
           .fromTo("[data-motion-kicker]", { autoAlpha: 0, y: 25 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 0.18)
           .fromTo("[data-motion-title] > span", { autoAlpha: 0, y: 60 }, {
             autoAlpha: 1, y: 0, duration: 1.05, stagger: 0.13, ease: "power4.out",
-          }, 0.27);
-        if (!compactHero) intro
+          }, 0.27)
           .fromTo("[data-motion-summary]", { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.1 }, 0.62)
-          .fromTo("[data-motion-actions]", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.84);
-        if (!compactHero) intro
+          .fromTo("[data-motion-actions]", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.84)
           .fromTo("[data-motion-art]", { autoAlpha: 0, scale: 0.88, y: 55 }, { autoAlpha: 1, scale: 1, y: 0, duration: 1.15 }, 0.48)
           .fromTo("[data-motion-node]", { autoAlpha: 0, scale: 0.78 }, { autoAlpha: 1, scale: 1, stagger: 0.1, duration: 0.6 }, 0.9)
           .fromTo("[data-motion-core]", { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: "back.out(1.6)" }, 1.15);
@@ -46,14 +43,10 @@ export function MotionScene({ children }: { children: ReactNode }) {
         const heroScroll = gsap.timeline({ scrollTrigger: {
           trigger: home, start: "top top", end: "bottom top", scrub: 0.8,
         } });
-        if (compactHero) {
-          heroScroll.to("[data-motion-art]", { scale: 1.06, yPercent: -7, ease: "none" }, 0);
-        } else {
-          heroScroll
-            .to("[data-motion-title]", { scale: 1.14, y: -110, autoAlpha: 0, ease: "none" }, 0)
-            .to("[data-motion-summary], [data-motion-actions]", { y: -55, autoAlpha: 0, ease: "none" }, 0)
-            .to("[data-motion-art]", { scale: 1.34, yPercent: -12, rotation: 3, ease: "none" }, 0);
-        }
+        heroScroll
+          .to("[data-motion-title]", { scale: 1.14, y: -110, autoAlpha: 0, ease: "none" }, 0)
+          .to("[data-motion-summary], [data-motion-actions]", { y: -55, autoAlpha: 0, ease: "none" }, 0)
+          .to("[data-motion-art]", { scale: 1.34, yPercent: -12, rotation: 3, ease: "none" }, 0);
 
         const bridge = root.querySelector<HTMLElement>(".motion-bridge");
         if (bridge) {
