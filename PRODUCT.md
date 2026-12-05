@@ -28,7 +28,7 @@ O visitante consulta o site público em desktop ou mobile. As páginas principai
 
 - Site React/Next.js exportado como páginas estáticas.
 - Preservar integralmente textos existentes, nomes, links, IDs, identificadores visuais e referências.
-- Preservar navegação, temas automático/claro/escuro e transições existentes, incluindo respeito à preferência de movimento reduzido do sistema.
+- Preservar navegação, temas automático/claro/escuro e transições existentes; manter as animações ativas independentemente da preferência de movimento do sistema.
 - Os ajustes solicitados nesta etapa se limitam à interface da página inicial; não criar afirmações comerciais ou funcionalidades novas.
 
 ## Brand Commitments

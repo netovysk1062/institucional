@@ -126,7 +126,6 @@
 .company-section__visual-label { display: block; margin: 5px 0 18px; color: var(--muted); font-size: 10px; letter-spacing: 0.18em; }
 .company-section__visual-track { display: block; width: 100%; height: 2px; background: var(--line-strong); }
 .company-section__visual-track span { display: block; width: 100%; height: 100%; background: var(--brand-blue); transform: scaleX(0); transform-origin: left center; }
-html[data-motion="reduce"] .company-section__visual { display: none; }
 
 .company-section .principle {
   position: relative;
@@ -520,32 +519,5 @@ html {
   .work-canvas__position--hub {
     right: 100px;
     bottom: 24px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-wipe {
-    display: none;
-  }
-
-  .motion-bridge { min-height: 65svh; }
-
-  html[data-motion="full"] .page-wipe { display: block; }
-  html[data-motion="full"] .motion-bridge { min-height: 100svh; }
-  html[data-motion="full"] { scroll-behavior: smooth !important; }
-  html[data-motion="full"] .lanyard-badge__strap { transition-duration: 560ms !important; }
-  html[data-motion="full"] .work-grid .project-card__art svg { transition-duration: 420ms !important; }
-
-  .lanyard-badge__strap,
-  .work-grid .project-card__art svg {
-    transition: none;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-
-  .work-grid-toolbar__controls button {
-    transition: none;
   }
 }

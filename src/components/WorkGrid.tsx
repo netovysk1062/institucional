@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { siteLinks } from "@/data/site";
-import { useMotionPreference } from "@/motion/useMotionPreference";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -214,11 +213,10 @@ function WorkCanvas() {
 
 export function WorkGrid() {
   const [view, setView] = useState<"grid" | "map">("grid");
-  const motionEnabled = useMotionPreference();
   const scope = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    if (!motionEnabled || !scope.current) return;
+    if (!scope.current) return;
     const cards = gsap.utils.toArray<HTMLElement>(".project-card", scope.current);
     gsap.timeline({ scrollTrigger: {
       trigger: scope.current,
@@ -240,7 +238,7 @@ export function WorkGrid() {
         } },
       ));
     }
-  }, { scope, dependencies: [view, motionEnabled], revertOnUpdate: true });
+  }, { scope, dependencies: [view], revertOnUpdate: true });
 
   return (
     <div className="work-grid-experience" ref={scope}>

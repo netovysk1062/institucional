@@ -5,17 +5,15 @@ import type { ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useMotionPreference } from "@/motion/useMotionPreference";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function MotionScene({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
-  const motionEnabled = useMotionPreference();
 
   useGSAP(() => {
     const root = scope.current;
-    if (!root || !motionEnabled) return;
+    if (!root) return;
     const media = gsap.matchMedia();
 
     media.add("(min-width: 0px)", () => {
@@ -234,7 +232,7 @@ export function MotionScene({ children }: { children: ReactNode }) {
     });
 
     return () => media.revert();
-  }, { scope, dependencies: [motionEnabled], revertOnUpdate: true });
+  }, { scope });
 
   return <div className="motion-scene" ref={scope}><div className="page-wipe" aria-hidden="true" />{children}</div>;
 }

@@ -41,7 +41,7 @@ Consulte [docs/COMPONENTS-ADAPTATION.md](docs/COMPONENTS-ADAPTATION.md) para sab
 
 Veja [docs/MOTION-MAP.md](docs/MOTION-MAP.md) para localizar cada animação, saber onde ela aparece e como acioná-la no preview.
 
-Se o navegador usar a preferência de movimento reduzido, clique no botão de reprodução do cabeçalho para ativar as animações nesta sessão. A escolha é lembrada pelo navegador.
+As animações iniciam automaticamente e permanecem ativas independentemente da preferência de movimento do sistema.
 
 ## Arquitetura
 
@@ -50,7 +50,7 @@ Se o navegador usar a preferência de movimento reduzido, clique no botão de re
 - Tailwind CSS 4 processa as classes utilitárias e os tokens existentes.
 - GSAP 3 e @gsap/react coordenam a entrada do hero, os reveals de seção e a inclinação sutil do cartão de marca.
 - Páginas institucionais sem dependência de servidor ou API.
-- prefers-reduced-motion, foco de teclado, rótulos semânticos e tema claro/escuro são preservados.
+- Foco de teclado, rótulos semânticos e tema claro/escuro são preservados.
 
 ## Publicação
 

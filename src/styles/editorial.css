@@ -1447,17 +1447,3 @@
   }
 
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .diagram-core__orbit--outer {
-    animation: none;
-  }
-
-  .scroll-entering {
-    animation: none !important;
-  }
-}

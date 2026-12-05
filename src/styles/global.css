@@ -2730,18 +2730,3 @@ svg {
 :root[data-theme="light"] .experience-card__art [fill="#E9E9E9"] {
   fill: var(--graphic-solid);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}

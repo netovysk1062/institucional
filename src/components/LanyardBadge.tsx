@@ -5,17 +5,14 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useMotionPreference } from "@/motion/useMotionPreference";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function LanyardBadge() {
   const badgeRef = useRef<HTMLDivElement>(null);
-  const motionEnabled = useMotionPreference();
   const tiltRef = useRef<{ x: (value: number) => void; y: (value: number) => void; px: (value: number) => void; py: (value: number) => void } | null>(null);
 
   useGSAP(() => {
-    if (!motionEnabled) return;
     if (!badgeRef.current) return;
     gsap.fromTo(badgeRef.current,
       { rotationZ: -18, y: 34, autoAlpha: 0 },
@@ -28,10 +25,9 @@ export function LanyardBadge() {
       px: gsap.quickTo(badgeRef.current, "x", { duration: 0.58, ease: "power3.out" }),
       py: gsap.quickTo(badgeRef.current, "y", { duration: 0.58, ease: "power3.out" }),
     };
-  }, { scope: badgeRef, dependencies: [motionEnabled], revertOnUpdate: true });
+  }, { scope: badgeRef });
 
   const moveBadge = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!motionEnabled) return;
     if (event.pointerType === "touch" || !tiltRef.current) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;

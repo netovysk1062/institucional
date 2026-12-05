@@ -39,7 +39,7 @@ Preto e grafite predominam. Azul e violeta destacam ações, foco, ícones e vis
 
 - Texto normal mantém contraste mínimo de 4,5:1; azul e violeta não substituem texto prateado em informação pequena.
 - Foco visível em azul elétrico, navegação por teclado, menu mobile nativo, alvos de toque de pelo menos 44px.
-- Sem movimento obrigatório; respeitar `prefers-reduced-motion`.
+- As animações permanecem ativas independentemente de `prefers-reduced-motion`.
 - Imagens WebP estáticas recebem largura e altura explícitas. O logo de 160px já é compacto, portanto é servido diretamente para preservar o arquivo oficial sem dependência de processamento.
 - Layout testado em 375px, 768px, 1024px e 1440px.
 
