@@ -56,13 +56,14 @@
     linear-gradient(0deg, transparent calc(10% - 1px), var(--editorial-grid) 10%, transparent calc(10% + 1px));
   background-size: auto, 12.5% 100%, 100% 120px;
   mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.86) 78%, transparent);
+  opacity: 0.65;
 }
 
 .hero-section__glow {
   top: 4%;
   right: -14%;
   width: min(63vw, 780px);
-  opacity: 0.7;
+  opacity: 0.4;
   filter: blur(34px);
 }
 
@@ -80,7 +81,7 @@
 }
 
 .hero-copy__eyebrow {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
 }
 
@@ -89,8 +90,8 @@
   margin-top: 27px;
   font-size: clamp(3.65rem, 5.95vw, 6rem);
   font-weight: 500;
-  letter-spacing: -0.085em;
-  line-height: 0.94;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .hero-copy__accent {
@@ -98,22 +99,44 @@
 }
 
 .hero-copy__summary {
-  max-width: 44ch;
+  max-width: 51ch;
   margin-top: 25px;
   font-size: clamp(15px, 1.08vw, 17px);
   line-height: 1.78;
 }
 
 .hero-copy__actions {
-  gap: 12px 23px;
+  gap: 12px;
   margin-top: 29px;
+}
+
+.hero-copy__actions > a {
+  width: 242px;
+  min-height: 52px;
+  justify-content: center;
+  border: 1px solid var(--brand-blue);
+  border-radius: 6px;
+  padding-inline: 16px;
+  background: var(--brand-blue);
+  color: #07080a;
+  font: 600 13px var(--font-heading);
+}
+
+.hero-copy__actions > a:hover {
+  background: var(--brand-blue-bright);
+  color: #07080a;
+  box-shadow: 0 0 0 4px rgba(48, 128, 240, 0.12);
+}
+
+.hero-copy__actions > a span {
+  color: currentColor;
 }
 
 .hero-copy__note {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 36px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.015em;
 }
 
@@ -143,7 +166,7 @@
     linear-gradient(var(--editorial-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--editorial-grid) 1px, transparent 1px);
   background-size: 28px 28px;
-  opacity: 0.42;
+  opacity: 0.24;
   mask-image: linear-gradient(150deg, transparent, #000 23%, #000 80%, transparent);
 }
 
@@ -156,7 +179,7 @@
 .hero-diagram__index,
 .hero-diagram__status,
 .hero-diagram__footnote {
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.08em;
 }
 
@@ -176,11 +199,11 @@
 }
 
 .diagram-node__number {
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .diagram-node__label {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .diagram-core {
@@ -202,7 +225,7 @@
 
 .diagram-core__caption {
   bottom: 12px;
-  font-size: 7px;
+  font-size: 9px;
 }
 
 .hero-diagram__status span {
@@ -231,13 +254,26 @@
   letter-spacing: -0.075em;
 }
 
+.home-page .section-title {
+  letter-spacing: -0.04em;
+}
+
+.home-page .ecosystem-section .section-title {
+  max-width: 19ch;
+}
+
+.home-page .section-space .eyebrow__line {
+  width: 16px;
+  opacity: 0.5;
+}
+
 .section-title span {
   color: var(--brand-blue-text);
 }
 
 .company-section {
   overflow-x: clip;
-  padding-block: clamp(80px, 9vw, 126px);
+  padding-block: clamp(72px, 7vw, 104px);
   background:
     linear-gradient(180deg, rgba(48, 128, 240, 0.035), transparent 40%),
     var(--company-background);
@@ -294,7 +330,7 @@
 .ecosystem-section {
   overflow-x: clip;
   border-block-color: var(--editorial-rule);
-  padding-block: clamp(80px, 9vw, 126px);
+  padding-block: clamp(72px, 7vw, 104px);
   background:
     linear-gradient(130deg, rgba(48, 128, 240, 0.045), transparent 52%),
     var(--ecosystem-background);
@@ -302,12 +338,12 @@
 
 .section-heading--split {
   align-items: end;
-  gap: 48px;
-  margin-bottom: clamp(52px, 7vw, 92px);
+  gap: clamp(24px, 4vw, 52px);
+  margin-bottom: clamp(40px, 5vw, 72px);
 }
 
 .section-heading__aside {
-  max-width: 34ch;
+  max-width: 40ch;
   margin-bottom: 6px;
   font-size: 14px;
 }
@@ -460,7 +496,7 @@
 }
 
 .ecosystem-showcase__copy > p:not(.eyebrow) {
-  max-width: 46ch;
+  max-width: 52ch;
   margin: 18px 0 0;
   color: var(--muted);
   font-size: 14px;
@@ -481,7 +517,7 @@
 .engineering-section {
   overflow-x: clip;
   border-block-color: var(--editorial-rule);
-  padding-block: clamp(80px, 9vw, 126px);
+  padding-block: clamp(72px, 7vw, 104px);
   background:
     linear-gradient(180deg, rgba(48, 32, 160, 0.04), transparent 42%),
     var(--engineering-background);
@@ -497,7 +533,7 @@
 }
 
 .engineering-section__body {
-  max-width: 44ch;
+  max-width: 49ch;
   margin-top: 24px;
 }
 
@@ -1077,6 +1113,10 @@
 }
 
 @media (max-width: 700px) {
+  body:has(.home-page) .theme-trigger {
+    min-height: 44px;
+  }
+
   .hero-section__inner {
     gap: 24px;
     padding-top: 36px;
@@ -1084,9 +1124,9 @@
   }
 
   .hero-copy__eyebrow {
-    max-width: 31ch;
-    font-size: 9px;
-    line-height: 1.7;
+    max-width: 34ch;
+    font-size: 11px;
+    line-height: 1.5;
   }
 
   .hero-copy__title {
@@ -1098,7 +1138,8 @@
 
   .hero-copy__summary {
     margin-top: 16px;
-    font-size: 14px;
+    font-size: 16px;
+    line-height: 1.65;
   }
 
   .hero-copy__actions {
@@ -1108,8 +1149,9 @@
     margin-top: 18px;
   }
 
-  .hero-copy__actions .button {
-    min-width: 190px;
+  .hero-copy__actions > a {
+    width: min(100%, 340px);
+    font-size: 14px;
   }
 
   .hero-copy__note {
@@ -1128,7 +1170,7 @@
   .hero-diagram__index,
   .hero-diagram__status,
   .hero-diagram__footnote {
-    font-size: 7px;
+    font-size: 9px;
     letter-spacing: 0.04em;
   }
 
@@ -1145,12 +1187,12 @@
   }
 
   .diagram-node__number {
-    font-size: 7px;
+    font-size: 9px;
     letter-spacing: 0.03em;
   }
 
   .diagram-node__label {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .diagram-core {
@@ -1165,7 +1207,7 @@
 
   .diagram-core__caption {
     bottom: 9px;
-    font-size: 6px;
+    font-size: 8px;
   }
 
   .hero-scroll {
@@ -1217,7 +1259,7 @@
   .showcase-art__cap,
   .showcase-art__foot {
     padding: 12px;
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .ecosystem-showcase__copy .eyebrow {
@@ -1227,6 +1269,12 @@
   .ecosystem-showcase__copy h3 {
     max-width: 16ch;
     font-size: clamp(1.85rem, 8.4vw, 2.7rem);
+    letter-spacing: -0.04em;
+  }
+
+  .ecosystem-showcase__copy > p:not(.eyebrow) {
+    font-size: 16px;
+    line-height: 1.65;
   }
 
   .engineering-section__tags {
@@ -1249,7 +1297,7 @@
   }
 
   .capability__body p {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .contact-panel {
@@ -1391,11 +1439,11 @@
   }
 
   .diagram-node__number {
-    font-size: 6px;
+    font-size: 8px;
   }
 
   .diagram-node__label {
-    font-size: 8px;
+    font-size: 10px;
   }
 
 }

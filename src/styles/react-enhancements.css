@@ -31,6 +31,7 @@
   background-image: linear-gradient(rgba(159, 195, 245, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(159, 195, 245, 0.12) 1px, transparent 1px);
   background-size: 7vw 7vw;
   mask-image: radial-gradient(circle at center, #000 20%, transparent 78%);
+  opacity: 0.45;
 }
 
 .motion-bridge__orb {
@@ -42,7 +43,7 @@
   border: 1px solid rgba(80, 157, 252, 0.7);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(48, 128, 240, 0.24), transparent 65%);
-  box-shadow: 0 0 90px rgba(48, 128, 240, 0.2), inset 0 0 70px rgba(48, 128, 240, 0.16);
+  box-shadow: 0 0 65px rgba(48, 128, 240, 0.12), inset 0 0 50px rgba(48, 128, 240, 0.1);
 }
 
 .motion-bridge__orb::before,
